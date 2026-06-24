@@ -1,7 +1,7 @@
 'use client'
 
 import { useState } from 'react'
-import { useFoodFinderStore } from '@/lib/store'
+import { useFoodFinderStore, type CategoryFilter } from '@/lib/store'
 import { getTimeBasedSuggestion, getRestaurantsByCategory } from '@/lib/restaurants'
 import { Moon, Sun, Sparkles, Search } from 'lucide-react'
 
@@ -23,7 +23,7 @@ export function Header() {
   }
 
   const handleCategoryChange = (id: string) => {
-    setCategoryFilter(id as any)
+    setCategoryFilter(id as CategoryFilter)
   }
 
   const toggleDarkMode = () => {

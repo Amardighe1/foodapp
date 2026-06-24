@@ -21,6 +21,8 @@ export interface Restaurant {
 
 export type TravelMode = 'driving' | 'walking' | 'bicycling'
 
+export type CategoryFilter = 'all' | 'veg' | 'fast-food' | 'cafe' | 'fine-dining'
+
 export interface DirectionInfo {
   distance: number
   duration: number
@@ -34,7 +36,7 @@ interface FoodFinderStore {
   isLoadingLocation: boolean
   isLoadingDirections: boolean
   isDarkMode: boolean
-  categoryFilter: 'all' | 'veg' | 'fast-food' | 'cafe' | 'fine-dining'
+  categoryFilter: CategoryFilter
 
   setUserLocation: (location: Location) => void
   setSelectedRestaurant: (restaurant: Restaurant | null) => void
@@ -43,7 +45,7 @@ interface FoodFinderStore {
   setIsLoadingLocation: (loading: boolean) => void
   setIsLoadingDirections: (loading: boolean) => void
   setIsDarkMode: (dark: boolean) => void
-  setCategoryFilter: (filter: typeof FoodFinderStore.prototype.categoryFilter) => void
+  setCategoryFilter: (filter: CategoryFilter) => void
 }
 
 export const useFoodFinderStore = create<FoodFinderStore>((set) => ({
